@@ -1,0 +1,27 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <div class="field">
+    <label>Name</label>
+    <input formControlName="name" />
+    <div *ngIf="form.get('name')?.invalid && form.get('name')?.touched" class="error">
+      Name is required (min 2 chars)
+    </div>
+  </div>
+
+  <div class="field">
+    <label>Description</label>
+    <textarea rows="3" formControlName="description"></textarea>
+  </div>
+
+  <div class="field">
+    <label>Price</label>
+    <input type="number" formControlName="price" />
+    <div *ngIf="form.get('price')?.invalid && form.get('price')?.touched" class="error">
+      Price must be >= 0
+    </div>
+  </div>
+
+  <div style="display:flex; gap:8px;">
+    <button class="btn" type="submit" [disabled]="form.invalid">Save</button>
+    <button class="btn secondary" type="button" routerLink="/products">Cancel</button>
+  </div>
+</form>

@@ -1,0 +1,35 @@
+<div class="product-list">
+  <header class="product-list__header">
+    <h1>Products</h1>
+    <div class="product-list__controls">
+      <button class="btn" routerLink="/products/new">+ New Product</button>
+    </div>
+  </header>
+
+  <section *ngIf="products$ | async as products; else loading">
+    <div class="product-grid">
+      <article *ngFor="let p of products" class="product-card">
+        <div class="product-card__media" aria-hidden="true">
+          <div class="product-card__thumb">{{p.name.charAt(0)}}</div>
+        </div>
+        <div class="product-card__body">
+          <div class="product-card__title">{{p.name}}</div>
+          <div class="product-card__desc">{{p.description}}</div>
+          <div class="product-card__meta">
+            <span class="price">${{p.price}}</span>
+            <div class="actions">
+              <button class="btn btn--sm" (click)="edit(p.id)">Edit</button>
+              <button class="btn secondary btn--sm" (click)="remove(p.id)">Delete</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div *ngIf="products.length === 0" class="empty">No products yet — create one.</div>
+  </section>
+
+  <ng-template #loading>
+    <div class="loading">Loading…</div>
+  </ng-template>
+</div>

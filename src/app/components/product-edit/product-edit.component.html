@@ -1,0 +1,6 @@
+<div *ngIf="loading">Loading…</div>
+<div *ngIf="!loading && product">
+  <h2>Edit: {{product.name}}</h2>
+  <app-product-form [product]="product" (submit)="handleSave($event)"></app-product-form>
+</div>
+<div *ngIf="!loading && !product">Product not found.</div>
